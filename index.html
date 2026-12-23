@@ -57,12 +57,38 @@
         background: #f3e6cc;
       }
 
-      nav #full {
-        margin-left: auto;
+      button {
+        flex: none;
+        padding: 0 18px;
+        border: 0;
         color: #5fe0b4;
+        background: #1b120c;
+        font: inherit;
+        cursor: pointer;
       }
 
-      nav a:focus-visible {
+      button:hover {
+        background: #34231a;
+      }
+
+      #hide {
+        margin-left: auto;
+      }
+
+      #show {
+        position: fixed;
+        left: 0;
+        bottom: 0;
+        height: 44px;
+        border-top-right-radius: 6px;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      nav a:focus-visible,
+      button:focus-visible {
         outline: 3px solid #1dcd9f;
         outline-offset: -3px;
       }
@@ -77,6 +103,7 @@
   </head>
   <body>
     <nav aria-label="Versions of the website"></nav>
+    <button type="button" id="show" hidden>Show versions</button>
     <iframe title="Website preview" allow="autoplay; clipboard-write"></iframe>
     <script>
       // Oldest first. The name after # in the address picks the version.
@@ -90,8 +117,16 @@
       const nav = document.querySelector('nav')
       const frame = document.querySelector('iframe')
       for (const [id, name] of versions) nav.append(Object.assign(document.createElement('a'), { href: '#' + id, textContent: name }))
-      const full = Object.assign(document.createElement('a'), { id: 'full', textContent: 'Full screen' })
-      nav.append(full)
+      const hide = Object.assign(document.createElement('button'), { type: 'button', id: 'hide', textContent: 'Hide bar' })
+      nav.append(hide)
+      const back = document.querySelector('#show')
+      const bar = (on) => {
+        nav.hidden = !on
+        back.hidden = on
+        frame.focus()
+      }
+      hide.onclick = () => bar(false)
+      back.onclick = () => bar(true)
 
       let shown
       function show() {
@@ -99,10 +134,9 @@
         const id = versions.some(([v]) => v === wanted) ? wanted : versions.at(-1)[0]
         if (id === shown) return
         shown = id
-        full.href = `./${id}/`
         // Replace, so the Back button moves between versions and not inside the frame.
         frame.contentWindow.location.replace(new URL(`./${id}/`, location.href))
-        for (const a of nav.querySelectorAll('a:not(#full)')) {
+        for (const a of nav.querySelectorAll('a')) {
           if (a.hash === '#' + id) {
             a.setAttribute('aria-current', 'page')
             a.scrollIntoView({ inline: 'center', block: 'nearest' })
