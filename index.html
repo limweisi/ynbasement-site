@@ -106,6 +106,17 @@
     <button type="button" id="show" hidden>Show versions</button>
     <iframe title="Website preview" allow="autoplay; clipboard-write"></iframe>
     <script>
+      // Phones keep old copies of pages for a while. This asks for the newest version number, and
+      // reloads once if this copy is out of date.
+      const stamp = '1798004778'
+      fetch('./version.txt?' + Date.now(), { cache: 'no-store' })
+        .then((r) => (r.ok ? r.text() : stamp))
+        .then((newest) => {
+          const v = newest.trim()
+          if (v !== stamp && new URLSearchParams(location.search).get('v') !== v) location.replace(`?v=${v}${location.hash}`)
+        })
+        .catch(() => {})
+
       // Oldest first. The name after # in the address picks the version.
       const versions = [
         ['crt', 'CRT'],
@@ -135,7 +146,7 @@
         if (id === shown) return
         shown = id
         // Replace, so the Back button moves between versions and not inside the frame.
-        frame.contentWindow.location.replace(new URL(`./${id}/`, location.href))
+        frame.contentWindow.location.replace(new URL(`./${id}/?v=${stamp}`, location.href))
         for (const a of nav.querySelectorAll('a')) {
           if (a.hash === '#' + id) {
             a.setAttribute('aria-current', 'page')
