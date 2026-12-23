@@ -111,7 +111,7 @@
     <script>
       // Phones keep old copies of pages for a while. This asks for the newest version number, and
       // reloads once if this copy is out of date.
-      const stamp = '1798007052'
+      const stamp = '1798007463'
       fetch('./version.txt?' + Date.now(), { cache: 'no-store' })
         .then((r) => (r.ok ? r.text() : stamp))
         .then((newest) => {
