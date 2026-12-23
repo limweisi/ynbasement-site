@@ -9,9 +9,8 @@
     <title>Your Neighbor's Basement: test versions</title>
     <style>
       @font-face {
-        font-family: 'Amatic SC';
-        font-weight: 700;
-        src: url('./amatic.woff2') format('woff2');
+        font-family: 'Jersey 15';
+        src: url('./jersey.woff2') format('woff2');
       }
 
       * {
@@ -30,7 +29,7 @@
         overflow: hidden;
         color: #f3e6cc;
         background: #1b120c;
-        font: 700 1.5rem/1 'Amatic SC', sans-serif;
+        font: 400 1.35rem/1 'Jersey 15', sans-serif;
       }
 
       nav {
@@ -111,7 +110,7 @@
     <script>
       // Phones keep old copies of pages for a while. This asks for the newest version number, and
       // reloads once if this copy is out of date.
-      const stamp = '1798033415'
+      const stamp = '1798034687'
       fetch('./version.txt?' + Date.now(), { cache: 'no-store' })
         .then((r) => (r.ok ? r.text() : stamp))
         .then((newest) => {
