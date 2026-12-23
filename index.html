@@ -19,6 +19,9 @@
       }
 
       body {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
         display: flex;
         flex-direction: column;
         height: 100vh;
@@ -108,7 +111,7 @@
     <script>
       // Phones keep old copies of pages for a while. This asks for the newest version number, and
       // reloads once if this copy is out of date.
-      const stamp = '1798005607'
+      const stamp = '1798005762'
       fetch('./version.txt?' + Date.now(), { cache: 'no-store' })
         .then((r) => (r.ok ? r.text() : stamp))
         .then((newest) => {
