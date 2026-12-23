@@ -2,21 +2,117 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#000000" />
     <meta name="robots" content="noindex" />
-    <title>Your Neighbor's Basement</title>
-    <meta name="description" content="Your Neighbor's Basement is a small game studio. The website is under construction. Try knocking." />
-    <meta property="og:title" content="Your Neighbor's Basement" />
-    <meta property="og:description" content="A small game studio. Under construction. Try knocking." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.ynbasement.com/" />
-    <script type="module" crossorigin src="./assets/index-ia7xJu30.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BF_6E39Y.css">
+    <meta name="theme-color" content="#1b120c" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Your Neighbor's Basement: test versions</title>
+    <style>
+      @font-face {
+        font-family: 'Amatic SC';
+        font-weight: 700;
+        src: url('./amatic.woff2') format('woff2');
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        height: 100dvh;
+        margin: 0;
+        overflow: hidden;
+        color: #f3e6cc;
+        background: #1b120c;
+        font: 700 1.5rem/1 'Amatic SC', sans-serif;
+      }
+
+      nav {
+        display: flex;
+        align-items: stretch;
+        flex: none;
+        height: 48px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      nav a {
+        display: flex;
+        align-items: center;
+        flex: none;
+        padding: 0 18px;
+        color: inherit;
+        text-decoration: none;
+      }
+
+      nav a:hover {
+        background: #34231a;
+      }
+
+      nav a[aria-current] {
+        color: #1b120c;
+        background: #f3e6cc;
+      }
+
+      nav #full {
+        margin-left: auto;
+        color: #5fe0b4;
+      }
+
+      nav a:focus-visible {
+        outline: 3px solid #1dcd9f;
+        outline-offset: -3px;
+      }
+
+      iframe {
+        flex: 1;
+        width: 100%;
+        border: 0;
+        background: #000;
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>Your Neighbor's Basement is a small game studio. The website is under construction. Email studio@ynbasement.com.</noscript>
+    <nav aria-label="Versions of the website"></nav>
+    <iframe title="Website preview" allow="autoplay; clipboard-write"></iframe>
+    <script>
+      // Oldest first. The name after # in the address picks the version.
+      const versions = [
+        ['crt', 'CRT'],
+        ['dark', 'Dark basement'],
+        ['pixel', 'Pixel RPG'],
+        ['cosy', 'Cosy studio'],
+        ['realistic', 'Realistic studio'],
+      ]
+      const nav = document.querySelector('nav')
+      const frame = document.querySelector('iframe')
+      for (const [id, name] of versions) nav.append(Object.assign(document.createElement('a'), { href: '#' + id, textContent: name }))
+      const full = Object.assign(document.createElement('a'), { id: 'full', textContent: 'Full screen' })
+      nav.append(full)
+
+      let shown
+      function show() {
+        const wanted = location.hash.slice(1)
+        const id = versions.some(([v]) => v === wanted) ? wanted : versions.at(-1)[0]
+        if (id === shown) return
+        shown = id
+        full.href = `./${id}/`
+        // Replace, so the Back button moves between versions and not inside the frame.
+        frame.contentWindow.location.replace(new URL(`./${id}/`, location.href))
+        for (const a of nav.querySelectorAll('a:not(#full)')) {
+          if (a.hash === '#' + id) {
+            a.setAttribute('aria-current', 'page')
+            a.scrollIntoView({ inline: 'center', block: 'nearest' })
+          } else a.removeAttribute('aria-current')
+        }
+      }
+      // Let the keyboard work in the page straight away.
+      frame.addEventListener('load', () => frame.focus())
+      addEventListener('hashchange', show)
+      show()
+    </script>
   </body>
 </html>
